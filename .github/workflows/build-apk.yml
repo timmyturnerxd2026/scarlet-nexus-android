@@ -1,0 +1,29 @@
+name: Build Scarlet Nexus Android APK
+
+on:
+  push:
+    branches:
+      - chatgpt/ci-apk-build
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Build APK in Docker
+        run: sh ./build.sh --lazy
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ScarletNexus-Android-Lazy-APK
+          path: out/*.apk
+          if-no-files-found: error
+          retention-days: 14
