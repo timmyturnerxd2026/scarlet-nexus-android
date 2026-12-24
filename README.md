@@ -7,6 +7,8 @@ It is a fork of [The Cabin Factory for Android](https://github.com/zwaetschge/th
 (MIT): a clean-room Windows runtime, an on-device x86-64 → ARM64 Cranelift lazy JIT, DXVK Native over
 Vulkan and an SDL3 launcher. See [`port/RECOMP_STATUS.md`](port/RECOMP_STATUS.md) for what works.
 
+> **Project handoff / durable context:** See [`PROJECT_MEMORY.md`](PROJECT_MEMORY.md) for the architecture plan, verified repository history, decisions, open audits and next steps. Read it before continuing development in a new session.
+
 > **Status (v0.3): playable, work in progress.** Tested on an AYN Thor (Snapdragon 8 Gen 2, Android 13):
 > sign-in, menus, cutscenes, the tutorial and the open-world hub play without visual problems with Mesa
 > Turnip (see [Graphics driver](#graphics-driver-adreno)). Menus and light scenes run at 60 fps at 1280×720;
